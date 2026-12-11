@@ -3,11 +3,6 @@
 A gauge-invariant neural-network sampling bias and an independent equilibrium
 TST rate measurement for the classical (1+1)-dimensional Abelian Higgs model.
 
-- [Physics](./physics.md): Hamiltonian and conventions, equilibrium crossing flux,
-  vacuum readout, physical probes, reweighting and measurement uncertainties.
-- [Neural network](./neural_network.md): complete architecture and diagrams,
-  symmetry proofs, training, validation and the sampling bias.
-
 ## Components
 
 - [model.py](./model.py): trainable PyTorch architecture and native weight export.
