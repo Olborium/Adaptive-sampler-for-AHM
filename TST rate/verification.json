@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "scope": "Short numerical, checkpoint and statistical-analysis checks; not a physical rate or thermalisation benchmark.",
+  "checks": [
+    "Standalone build without PyTorch or training data",
+    "Four independent chains and committed sample/probe consistency",
+    "Runtime-cap interruption and resume reproduce every history, coordinate, count and probe byte",
+    "Corrupt checkpoint rejected before truncating any output",
+    "Zero crossings yield unresolved errors and no extrapolated rate",
+    "Equal-weight chain jackknife matches analytic sample-mean covariance",
+    "Known displacement-squared intercept recovered; singular covariance rejected",
+    "Constant-chain mixing diagnostic remains unresolved",
+    "Five rough-gauge vacua with winding -200,-1,0,1,200 return the expected integer",
+    "32 saved-field/probe endpoint comparisons retain GD steps and shift sector by exactly 200 under the same rough plus large gauge transformation",
+    "Positive-count synthetic measurement fixture produces finite chain errors and refitted extrapolation error"
+  ],
+  "max_smoke_gauss": 7.438060584119555e-15,
+  "max_smoke_abs_delta_H_over_T": 0.01442496655300829,
+  "bash_launcher_syntax": "passed",
+  "GD_validation": {
+    "vacua": 5,
+    "endpoint_comparisons": 32
+  },
+  "source_sha256": {
+    "TST rate/methods.cpp": "0e9fcb8558f5d8a3025c0643814bf70422c5cfcc8bd0b07cc68631e0502264ad",
+    "TST rate/run.py": "ca6110253141e014ca449d4b220ded655f034c152d2f9ad885f0fc22a615e72d",
+    "TST rate/measure.cpp": "37486476b33d605b463494173f255fe9038b68482b341ae31eb451b241354623",
+    "TST rate/parameters.json": "0cd87cee447f9ef0b3998c29a35de1c24499e40f8c20029329e4793ab115e845",
+    "TST rate/run.sh": "cdf01278499f6848713a109d6fe1a8d90219ff321cc65067cc952db82f8db1e5",
+    "TST rate/analyze.py": "db463505140128fffa50afef33b74be1ee0466618a96123bf270957d2d63c5cc",
+    "TST rate/methods.h": "46cf073d8adf031079b39fa4c170a2984d9834cc0a55876577acb62f32b476e7",
+    "network.cpp": "c98c3b511cae928bf904f6218d09245de3f8b73e4f687e0a78cf54c605ba341a",
+    "network.h": "0253382b5b15d748554f4c4f90b96fc7f9f1d9dbb4106111656eaead61e20b31"
+  },
+  "documentation_links": "passed"
+}

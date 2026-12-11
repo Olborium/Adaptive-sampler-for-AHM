@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "scope": "Training, resume, split isolation and export checks on a small reference-data subset.",
+  "checks": [
+    "Two-epoch training versus one epoch plus resume: identical model, RNG and native export",
+    "Changing test labels leaves training weights and validation selection identical",
+    "Warm start preserves normalization and records parent hash",
+    "Fresh trained checkpoint validates and exports to matching C++ predictions",
+    "Resume rejects changed settings without modifying the checkpoint",
+    "New training rejects a nonempty output directory",
+    "Cross-partition source-group leakage rejected"
+  ],
+  "torch_version": "2.2.2",
+  "numpy_version": "1.26.4",
+  "bash_launcher_syntax": "passed",
+  "release_checkpoint_training_check": "passed: warm start, two completed epochs with resume, held-out evaluation and native export",
+  "source_sha256": {
+    "Training and validation/settings.json": "e456baeeb3ee8a3de1665b32d235972f39339eb20488ecd4b9a1deaa2318f28f",
+    "Training and validation/run.sh": "33602a39e119cc386b512d5914046b4c1d822982fb5dc024f714c7dcd4a1bb32",
+    "Training and validation/validate.py": "49d23693d5af4f995ca3d9207217edcd4b1e8b740243042004dfbc10fed8adbf",
+    "Training and validation/common.py": "f1428b1a86782d825ad384756cffd009c3d62fa59c6c37e85fbb18b87753f8e5",
+    "Training and validation/train.py": "2a1801363d0acc64841ebb677a67396aa6689defb16a876b366c2410fcdc41d9",
+    "model.py": "42d9936798344b0363cbb8aec9422b12e4e5b4fac7353ad3b14bc0228a3a6f3e"
+  },
+  "documentation_links": "passed"
+}

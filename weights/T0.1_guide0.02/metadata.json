@@ -1,0 +1,23 @@
+{
+  "temperature": 0.1,
+  "guide": 0.02,
+  "Nx": 256,
+  "L": 12.5,
+  "G2": 1,
+  "rms": 0.9155095461685617,
+  "parameters": 16169,
+  "format": "AHM_NN_V1",
+  "bias_floor": 3.0065974802423407e-06,
+  "probe_count": 16,
+  "gd_depth": 0.3,
+  "gd_step": 0.01,
+  "selected_epoch": 36,
+  "training_label_set": "training_reference_v1",
+  "status": "Frozen predictor. Inference parity and symmetries checked; full operational probability calibration, equilibrium mixing and optimal warm-up are not established.",
+  "checkpoint_note": "Model tensors, geometry, normalization and label-set identity. Load model into CrossingNet(nx,L,rms).",
+  "evaluation_data_sha256": "e5c4f3b55e1e79b2cebd192a3a8501b9699d745353c64a9210fe85aa0d6d0c60",
+  "sha256": {
+    "best.pt": "893edfdbf2a4cc3a03bca83f68b89b15297fa651536a9a22cd850e0ac6e022a9",
+    "model.txt": "4d1f6fa70133b42a90e1ac5878355e2d3c5ba5ebafb314d8af353007da0f6c17"
+  }
+}

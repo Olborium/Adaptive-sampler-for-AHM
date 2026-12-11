@@ -1,0 +1,21 @@
+{
+  "records": 1408,
+  "Nx": 256,
+  "T": 0.1,
+  "L": 12.5,
+  "guide": 0.02,
+  "probe_count": 16,
+  "partitions": {
+    "train": 942,
+    "validation": 234,
+    "test": 232
+  },
+  "format": "x[record,site,:]=[Re(phi),Im(phi),continuous A], float64. K and M are counts. ids identify configurations; groups identify source cohorts; split is fixed.",
+  "gd_depth": 0.3,
+  "gd_step": 0.01,
+  "sha256": "e5c4f3b55e1e79b2cebd192a3a8501b9699d745353c64a9210fe85aa0d6d0c60",
+  "label_set": "training_reference_v1",
+  "label_scope": "Reference labels for training and held-out evaluation. Full-corpus agreement with the operational vacuum classifier has not been established.",
+  "test_status": "Fixed held-out evaluation set; repeated evaluation is not new independent evidence.",
+  "groups": 18
+}

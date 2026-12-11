@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "parameters": 16169,
+  "synthetic_fields": 24,
+  "native_max_abs_logit_error": 4.263256414560601e-14,
+  "gauge_max_abs_logit_error": 1.7053025658242404e-13,
+  "translation_max_abs_logit_error": 1.4210854715202004e-14,
+  "native_export_byte_identical": true,
+  "physical_state_adapter": "passed",
+  "checkpoint_hashes": "passed",
+  "torch_version": "2.2.2",
+  "numpy_version": "1.26.4",
+  "compiler": "Apple clang version 12.0.0 (clang-1200.0.32.29)",
+  "scope": "Numerical inference and symmetry only; no new physical validation."
+}

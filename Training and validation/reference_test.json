@@ -1,0 +1,87 @@
+{
+  "records": 232,
+  "hit_records": 81,
+  "detected_hit_auc": 0.852751205952089,
+  "loss_per_trial": 0.2571473298332709,
+  "calibration": [
+    {
+      "records": 24,
+      "mean_prediction": 1.364619478694916e-26,
+      "observed_fraction": 0.0,
+      "hits": 0
+    },
+    {
+      "records": 24,
+      "mean_prediction": 0.00019833235984067368,
+      "observed_fraction": 0.0,
+      "hits": 0
+    },
+    {
+      "records": 23,
+      "mean_prediction": 0.0030335233677987756,
+      "observed_fraction": 0.002717391304347826,
+      "hits": 1
+    },
+    {
+      "records": 23,
+      "mean_prediction": 0.009968227402295514,
+      "observed_fraction": 0.04891304347826087,
+      "hits": 18
+    },
+    {
+      "records": 23,
+      "mean_prediction": 0.025412621421133923,
+      "observed_fraction": 0.021739130434782608,
+      "hits": 8
+    },
+    {
+      "records": 23,
+      "mean_prediction": 0.043988983788568775,
+      "observed_fraction": 0.09510869565217392,
+      "hits": 35
+    },
+    {
+      "records": 23,
+      "mean_prediction": 0.07557719244439902,
+      "observed_fraction": 0.19021739130434784,
+      "hits": 70
+    },
+    {
+      "records": 23,
+      "mean_prediction": 0.11969846485482666,
+      "observed_fraction": 0.11684782608695653,
+      "hits": 43
+    },
+    {
+      "records": 23,
+      "mean_prediction": 0.19257467552684254,
+      "observed_fraction": 0.18206521739130435,
+      "hits": 67
+    },
+    {
+      "records": 23,
+      "mean_prediction": 0.3480488546321682,
+      "observed_fraction": 0.14130434782608695,
+      "hits": 52
+    }
+  ],
+  "note": "Descriptive held-out metrics; correlated fields do not supply independent-binomial error bars.",
+  "partition": "test",
+  "checkpoint_sha256": "893edfdbf2a4cc3a03bca83f68b89b15297fa651536a9a22cd850e0ac6e022a9",
+  "provenance": {
+    "data_sha256": "e5c4f3b55e1e79b2cebd192a3a8501b9699d745353c64a9210fe85aa0d6d0c60",
+    "T": 0.1,
+    "guide": 0.02,
+    "gd_depth": 0.3,
+    "oracle_contract": "training_reference_v1",
+    "probe_count": 16
+  },
+  "checkpoint_label_set": "training_reference_v1",
+  "export_checks": {
+    "fields": 16,
+    "native_max_error": 9.769962616701378e-15,
+    "gauge_max_error": 4.369837824924616e-13,
+    "translation_max_error": 1.6608936448392342e-13
+  },
+  "scope": "Predictor validation only, not equilibrium mixing, TST rate or GD-depth validation."
+}

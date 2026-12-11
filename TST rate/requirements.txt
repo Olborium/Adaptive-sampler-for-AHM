@@ -1,0 +1,2 @@
+# Rate measurement and its error analysis do not require PyTorch or training data.
+numpy==1.26.4

@@ -1,0 +1,4 @@
+# Reference training/inference/validation environment; CPU float64.
+numpy==1.26.4
+torch==2.2.2
+scipy==1.13.1
