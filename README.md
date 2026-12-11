@@ -2,8 +2,6 @@
 
 A gauge-invariant neural-network sampling bias and an independent equilibrium
 TST rate measurement for the classical (1+1)-dimensional Abelian Higgs model.
-The supplied predictor has 16,169 real parameters and is configured for
-$T = 0.1$, $$L = 12.5$$, $N_x = 256$ and guide displacement 0.02.
 
 ## Scientific description
 
@@ -11,8 +9,6 @@ $T = 0.1$, $$L = 12.5$$, $N_x = 256$ and guide displacement 0.02.
   vacuum readout, physical probes, reweighting and measurement uncertainties.
 - [Neural network](./neural_network.md): complete architecture and diagrams,
   symmetry proofs, training, validation and the sampling bias.
-
-Both documents include numbered equations, derivation appendices and references.
 
 ## Components
 
@@ -23,7 +19,7 @@ Both documents include numbered equations, derivation appendices and references.
   [metadata](./weights/T0.1_guide0.02/metadata.json).
 - [Training and validation](./Training%20and%20validation/README.md): fitting,
   reference data, fixed held-out evaluation and restart support.
-- [TST rate](./TST%20rate/README.md): frozen-NN sampling, gauge-covariant vacuum
+- [TST rate](./TST%20rate/README.md): frozen-NN sampling, vacuum
   readout and statistical errors from independent measurement chains.
 
 For rate measurement alone, use the minimal file list and NumPy-only requirements
@@ -75,19 +71,3 @@ Simulation code can call `model.logit(state, box_length)` when `state.vars_p[0]`
 contains the complex scalar and `state.vars_A[0]` contains the continuous gauge
 potential. The adapter checks box length and array sizes. Flat coordinate input
 uses `model.logit(coordinates)`. Neither interface requires Python.
-
-## Physical interpretation and established scope
-
-The predictor estimates the probability that one constrained thermal probe
-changes the vacuum label at the guide displacement. Training uses 16 probes per
-field. Rate measurement evaluates physical crossing counts and removes the
-known sampling multiplier `eta + sigmoid(logit)` by reweighting. The default
-floor is 3.0065974802423407e-6; it is not an established optimum for other systems.
-
-Numerical inference parity, gauge symmetry and translation symmetry have been
-checked; results are in [validation.json](./validation.json). Held-out prediction
-metrics describe the supplied reference labels. Full-corpus agreement with the
-operational vacuum classifier and full probability calibration are not established.
-Equilibrium mixing and an optimal production warm-up also remain unresolved;
-rate errors do not include those systematic effects. Fresh training is not a
-bitwise reconstruction of the supplied checkpoint.
