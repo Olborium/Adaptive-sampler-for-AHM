@@ -13,46 +13,6 @@ bash run.sh
 
 The model parameters are in [run.sh](./run.sh).
 
-## Measurement procedure
-
-1. Start each chain from the bundled bank used in the completed large-box
-   thermalisation test. Even chain indices use ordinary starts and odd indices
-   use crossing-positive starts, with seeded cyclic selection. The bank has ten
-   fields of each kind and is an initialization bank, not an asserted equilibrium
-   ensemble at a new temperature.
-2. Discard `N_THERM=5000` HMC iterations. Every iteration draws constrained
-   thermal momenta, follows the true Hamiltonian for a random integer number of
-   MD steps, then accepts using the frozen NN bias. Rejection retains the old
-   coordinates and counts as an iteration. The current bias-only acceptance
-   convention is preserved; the small physical MD energy error is monitored.
-3. After each further `HMC_ITERATIONS_BETWEEN_MEASUREMENTS=100` iterations,
-   record one field. Repeat until each chain has exactly M measurements.
-   Total iterations per chain are therefore `5000 + 100*M`.
-4. For every recorded field, draw **16 independent constrained thermal velocities**.
-   Use each velocity at all three displacements. Cool a copy of the starting
-   field once and every endpoint, with minimum scalar modulus threshold 0.3.
-   Use the corrected lifted, gauge-covariant integer vacuum label. A GD failure
-   aborts the chain; it is never counted as a noncrossing event or discarded.
-5. Reweight the measured absolute vacuum changes and extrapolate to zero
-   displacement using the full three-displacement covariance. The NN score
-   selects configurations; it never replaces the physical GD crossing test.
-
-Additional settings are clearly grouped near the top of
-[measure.cpp](./measure.cpp). Defaults are HMC reference duration 1, uniformly
-randomized durations strictly between 0.5 and 2 (mean about 1.25), MD step about
-$a/8$, GD step 0.01, GD failure cap 100000, and checkpoint interval 100 iterations.
-With this lattice, the actual MD step is $1/164$ and segment lengths are 83–327
-steps. The symmetric fourth-order integrator, momentum projection, NN inference
-and bias floor match the adopted large-box sampler.
-
-At $T=0.1$, the displacements are 0.06,0.04,0.02.
-
-The weights and floor remain frozen. The initial bank is still the $T=0.1$
-bank, while all HMC and probe momenta use the requested TEMP. The 5000-iteration
-warm-up is a provisional working choice from the $T=0.1$ large-box test; it is
-not automatically validated at a different temperature. Change N_THERM in
-the C++ driver if a different warm-up is chosen, and rebuild before new runs.
-
 ## Outputs and restart
 
 Each invocation creates `Out/run_<unique_ID>/`, containing `plan.json`,
