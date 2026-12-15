@@ -183,26 +183,6 @@ The report flags poor quadratic-fit diagnostics and differences between
 separately extrapolated starting ensembles, in addition to the finite-guide
 contrasts. These flags do not add a systematic-error estimate to the quoted SE.
 
-For $B(X)=\eta+s(X)$, the analysis uses $w=\eta/B(X)$; its constant numerator
-scale cancels. The measured estimator is
-
-$$
-\widehat\Gamma_\epsilon=
-\frac{\sum_i w_i\,\frac1{16}\sum_{d=1}^{16}|\Delta n_{id}(\epsilon)|}
-     {L\epsilon\sum_i w_i}.
-\tag{2}
-$$
-
-Both directions count. HMC sampling time is not a rate normalization.
-Finite-displacement covariances use whole independent measurement-chain
-jackknifes. For the fit $\Gamma_\epsilon=\Gamma_0+c_2\epsilon^2$, every
-delete-one-chain sample recomputes its covariance and refits. No training or
-validation uncertainties enter. At least five chains and adequate crossing
-support are required for a reported extrapolation. Unresolved estimates are
-marked explicitly; sparse zero counts never produce a misleading zero error.
-These statistical errors do not include thermalisation, finite GD/MD, volume,
-lattice-spacing or extrapolation-model systematics.
-
 ## Essential package
 
 Runtime needs `measure.cpp`, `methods.cpp`, `methods.h`, `network.cpp`,
