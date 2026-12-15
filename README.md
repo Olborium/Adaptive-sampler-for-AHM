@@ -182,27 +182,3 @@ analysis-script fingerprint, protocols and sampling seeds.
 The report flags poor quadratic-fit diagnostics and differences between
 separately extrapolated starting ensembles, in addition to the finite-guide
 contrasts. These flags do not add a systematic-error estimate to the quoted SE.
-
-## Essential package
-
-Runtime needs `measure.cpp`, `methods.cpp`, `methods.h`, `network.cpp`,
-`network.h`, `weights/model.txt`, `initials/bank.bin`, and the build/run scripts.
-`analyze.py` and NumPy are needed for rate estimation and statistical errors.
-The two small metadata files and this README describe provenance and usage.
-No files outside this directory are required.
-
-Output directories, downloaded ZIP archives, local executables and caches are
-excluded by `.gitignore`; the frozen model and small initialization bank remain
-part of the reproducible package. Optional validation/report scripts belong
-under `auxiliary/`, with generated results kept inside the analyzed output folder.
-
-Optional numerical checks and a PDF/plot report can be run with:
-
-```bash
-python3 auxiliary/check_statistics.py
-python3 auxiliary/report_results.py Out
-```
-
-The report helper additionally requires Matplotlib. It reads the completed
-`rate_results.json` and saves its figures/PDF under `Out/analysis_report/`;
-it does not rerun the simulation or change the primary rate estimates.
