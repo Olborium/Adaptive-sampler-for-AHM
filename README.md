@@ -13,22 +13,10 @@ bash build.sh
 bash run.sh
 ```
 
-Build once before launching parallel jobs. Do not recompile an executable that
-is being used by active or resumable jobs. The sampler uses ordinary CPU threads,
+Build once before launching parallel jobs. The sampler uses ordinary CPU threads,
 with no OpenMP, BLAS or GPU dependency.
 
-Edit [run.sh](./run.sh) by hand:
-
-| Parameter | Default | Meaning |
-|---|---:|---|
-| `TEMP` | 0.1 | Adjustable physical temperature |
-| `SIZE` | 50 | Fixed box length |
-| `N_x` | 1024 | Fixed lattice sites |
-| `G2` | 1 | Fixed gauge coupling squared |
-| `N_ENS` | 16 | Independent HMC chains in this job |
-| `M` | 100 | Measurements per chain **after** warm-up |
-| `N_THREADS` | 4 | CPU threads; match the allocated CPUs per task |
-
+Edit [run.sh](./run.sh) by hand.
 For example, use `#SBATCH --cpus-per-task=4` with `N_THREADS=4`. Each process
 runs at most `min(N_ENS,N_THREADS)` chains concurrently. Multiple jobs may share
 the executable and output parent directory; each creates a distinct run folder.
