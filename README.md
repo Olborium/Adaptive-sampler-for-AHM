@@ -6,31 +6,12 @@ See [physics.pdf](./physics.pdf) for the explanation of the model and methods.
 
 ## Build and run
 
-Copy this folder to the cluster, keeping its relative layout. From this folder:
-
 ```bash
 bash build.sh
 bash run.sh
 ```
 
-Build once before launching parallel jobs. The sampler uses ordinary CPU threads,
-with no OpenMP, BLAS or GPU dependency.
-
-Edit [run.sh](./run.sh) by hand.
-For example, use `#SBATCH --cpus-per-task=4` with `N_THREADS=4`. Each process
-runs at most `min(N_ENS,N_THREADS)` chains concurrently. Multiple jobs may share
-the executable and output parent directory; each creates a distinct run folder.
-
-The direct invocation is:
-
-```text
-./measure.out N_ENS M N_THREADS TEMP N_x SIZE G2 [SEED|auto [OUT_DIRECTORY]]
-```
-
-The geometry is checked by C++; only temperature may change. Automatic seeds
-are the default. Explicit seeds reproduce streams; do not reuse overlapping
-manual seed ranges across jobs. With this chain-seed schedule, leave at least
-N_ENS between manually chosen master seeds. The analysis rejects reused streams.
+The model parameters are in [run.sh](./run.sh).
 
 ## Measurement procedure
 
