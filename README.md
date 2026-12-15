@@ -1,9 +1,7 @@
-# Large-box Euclidean TST rate measurement
+# Euclidean TST in the Abelian Higgs model
 
-This standalone package measures the physical TST rate using the adopted,
-frozen large-box NN. It needs no trainer, PyTorch, reference correlators or
-training/validation measurements. C++17 and Bash run the simulation; Python
-with NumPy analyzes the saved measurement records on either the cluster or laptop.
+A gauge-invariant neural-network sampling bias and an independent equilibrium
+TST rate measurement for the classical (1+1)-dimensional Abelian Higgs model.
 
 ## Build and run
 
