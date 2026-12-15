@@ -75,12 +75,7 @@ With this lattice, the actual MD step is $1/164$ and segment lengths are 83–32
 steps. The symmetric fourth-order integrator, momentum projection, NN inference
 and bias floor match the adopted large-box sampler.
 
-At $T=0.1$, the displacements are 0.06,0.04,0.02. At another temperature:
-
-$$
-\epsilon(T)=\epsilon(0.1)\sqrt{\frac{0.1}{T}}.
-\tag{1}
-$$
+At $T=0.1$, the displacements are 0.06,0.04,0.02.
 
 The weights and floor remain frozen. The initial bank is still the $T=0.1$
 bank, while all HMC and probe momenta use the requested TEMP. The 5000-iteration
