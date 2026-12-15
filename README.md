@@ -61,17 +61,6 @@ checkpoint. No full warm-up configuration archive is needed.
 
 ## Analysis and combining jobs
 
-To download all output as one archive, after stopping or finishing the jobs:
-
-```bash
-bash zip_output.sh
-```
-
-This creates `rate_output.zip` containing the entire `Out/` directory, including
-all runs and checkpoints. Originals are kept. The script refuses existing
-archive names and locked runs. Do not start or resume jobs during archiving.
-Edit INPUT and ARCHIVE in [zip_output.sh](./zip_output.sh) if needed.
-
 After the relevant runs have completed, use Python with NumPy:
 
 ```bash
