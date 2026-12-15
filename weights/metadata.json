@@ -1,0 +1,11 @@
+{
+  "model_sha256": "88a438ea8dc30572c1b790e434d2c4a478b604898b5dff167fdc8bf78520a8f3",
+  "revision": 4,
+  "training_temperature": 0.1,
+  "SIZE": 50,
+  "N_x": 1024,
+  "G2": 1,
+  "guide": 0.02,
+  "bias_floor": 1.212270571857839e-05,
+  "status": "Frozen adopted large-box NN; unchanged native weights."
+}

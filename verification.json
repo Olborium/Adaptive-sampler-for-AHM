@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-14",
+  "production_measurement_launched": false,
+  "compilation": "C++17 -O3 -pthread -Wall -Wextra: passed",
+  "model_sha256": "88a438ea8dc30572c1b790e434d2c4a478b604898b5dff167fdc8bf78520a8f3",
+  "physical_and_inference_sources_identical_to_adopted_sampler": true,
+  "short_tests": {
+    "warmup_iterations": 20,
+    "stride": 2,
+    "temperatures": [
+      0.1,
+      0.125
+    ],
+    "bitwise_sampler_parity_after_22_iterations": true,
+    "bitwise_restart_with_thread_count_change": true,
+    "uncommitted_tail_recovery": true,
+    "fixed_geometry_enforced": true,
+    "duplicate_stream_detection": true,
+    "sparse_statistics_reported_unresolved": true
+  },
+  "production_defaults_verified": {
+    "N_THERM": 5000,
+    "stride": 100,
+    "gd_minimum_modulus": 0.3,
+    "probe_directions": 16
+  },
+  "statistics_parity": {
+    "passed": true,
+    "fields": 400,
+    "chains": 20,
+    "intercept": 9.322695174785973e-06,
+    "SE": 5.0374080547949904e-06
+  },
+  "scope": "Short implementation checks only; these are not new physical rate or thermalisation measurements.",
+  "source_sha256": {
+    "measure.cpp": "ae563ddf3e5a1794698915dfe1e2ac3fff7a59d7fb9ce7a48e0403b1a089264c",
+    "methods.cpp": "46087a27da4f2caef237c25ff74755d42f84fed3891f282a281bf14d61827587",
+    "methods.h": "85db22954b58be6996f8c7ec7ebf5574683b78cc07f42f76d9edc18cfe0c7f1d",
+    "network.cpp": "5c293cb8c1790ef64a0860801c98e655d88ab1fd85abd441b8edfd02eb642181",
+    "network.h": "746978cf557458852f4a63c204b08de893551ee2943a66023a878b1f94a000df",
+    "analyze.py": "276efffd65367bf740c52e18099026385b46dfdc6e5393a481aa0c5569184a52",
+    "run.sh": "e6e6089b756bb2fc5ed46cc1a1db4a67f64e559b78b7f4d20fa111771ff2fb37",
+    "build.sh": "06bce22b34039a17d7498b574de8ed14f7f230f7462f44f0e61a2dc7cf3121f6"
+  },
+  "returned_measurement_analysis": {
+    "date": "2026-12-14",
+    "runs": 150,
+    "temperatures": [
+      0.08,
+      0.09,
+      0.1
+    ],
+    "chains_per_temperature": 800,
+    "fields_per_temperature": 80000,
+    "analysis_sha256": "94aadb365c357034e684a01bd93198eba644423eb78bb5a62802e79ff583bdce",
+    "numerical_regression_tests": "3 passed",
+    "raw_data_modified": false,
+    "new_simulations": false,
+    "output_location": "Out (excluded from source package)"
+  },
+  "fit_comparison": {
+    "calculation_script_sha256": "be4baf3bb25171918a7a70d067c1d1cbb8e4aec88d6ad99dad7baae97f364bd6",
+    "current_script_sha256": "276efffd65367bf740c52e18099026385b46dfdc6e5393a481aa0c5569184a52",
+    "post_calculation_change": "Only progress logging changed to omit replicate arrays; numerical methods unchanged.",
+    "regression_checks": "Both powers pass scaling/unit-order invariance and unresolved-support checks."
+  }
+}

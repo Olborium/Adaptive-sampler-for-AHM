@@ -1,0 +1,10 @@
+{
+  "sha256": "a207e15618214f7de120c0d036bfc3a420452b8c832f758f8f5ec1c271336297",
+  "temperature": 0.1,
+  "SIZE": 50,
+  "N_x": 1024,
+  "G2": 1,
+  "ordinary_fields": 10,
+  "high_fields": 10,
+  "description": "Same finite starting bank used in the completed large-box thermalisation test; not an equilibrium archive at a new temperature."
+}
