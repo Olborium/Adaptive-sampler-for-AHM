@@ -77,86 +77,86 @@ The weights are shared across sites
 within a block; different blocks have different weights. For a block with
 offset $r$, the operations are:
 
-1. **Parallel transport.** Multiply the features at sites $j+r$ and $j-r$ by
-   the link products along their paths to $j$:
+**1. Parallel transport.** Multiply the features at sites $j+r$ and $j-r$ by
+the link products along their paths to $j$:
 
-   ```math
-   P_{j\leftarrow j+r}=\prod_{q=0}^{r-1}U_{j+q}^{*},\qquad
-   P_{j\leftarrow j-r}=\prod_{q=1}^{r}U_{j-q}.
-   \qquad\text{(3)}
-   ```
+```math
+P_{j\leftarrow j+r}=\prod_{q=0}^{r-1}U_{j+q}^{*},\qquad
+P_{j\leftarrow j-r}=\prod_{q=1}^{r}U_{j-q}.
+\qquad\text{(3)}
+```
 
-   The transported vectors are $P_{j\leftarrow j+r}\mathbf h_{j+r}$ and
-   $P_{j\leftarrow j-r}\mathbf h_{j-r}$.
+The transported vectors are $P_{j\leftarrow j+r}\mathbf h_{j+r}$ and
+$P_{j\leftarrow j-r}\mathbf h_{j-r}$.
 
-2. **Linear mixing.** Combine the local and transported features:
+**2. Linear mixing.** Combine the local and transported features:
 
-   ```math
-   \mathbf z_j=C_0\mathbf h_j+C_+P_{j\leftarrow j+r}\mathbf h_{j+r}
-                   +C_-P_{j\leftarrow j-r}\mathbf h_{j-r}.
-   \qquad\text{(4)}
-   ```
+```math
+\mathbf z_j=C_0\mathbf h_j+C_+P_{j\leftarrow j+r}\mathbf h_{j+r}
+                +C_-P_{j\leftarrow j-r}\mathbf h_{j-r}.
+\qquad\text{(4)}
+```
 
-   Each of $C_0,C_+,C_-$ is a learned complex $8\times8$ matrix. Every output
-   channel can therefore use all eight channels from each of the three sites.
-   The vector $\mathbf z_j$ has components $z_{j,c'}$, where $c'=1,\ldots,8$
-   labels the output channel.
+Each of $C_0,C_+,C_-$ is a learned complex $8\times8$ matrix. Every output
+channel can therefore use all eight channels from each of the three sites.
+The vector $\mathbf z_j$ has components $z_{j,c'}$, where $c'=1,\ldots,8$
+labels the output channel.
 
-3. **Invariant products.** Construct a real vector from the mixed features:
+**3. Invariant products.** Construct a real vector from the mixed features:
 
-   ```math
-   \mathcal G(\mathbf z)=
-   \left(\{|z_c|^2\}_{c=1}^{8},
-   \{\Re(z_c^*z_d),\Im(z_c^*z_d)\}_{c<d}\right).
-   \qquad\text{(5)}
-   ```
+```math
+\mathcal G(\mathbf z)=
+\left(\{|z_c|^2\}_{c=1}^{8},
+\{\Re(z_c^*z_d),\Im(z_c^*z_d)\}_{c<d}\right).
+\qquad\text{(5)}
+```
 
-   There are eight squared magnitudes and two real entries for each of 28
-   channel pairs, giving 64 real numbers. A common gauge phase cancels from
-   each product. This operation supplies the gate inputs; the complex vector
-   $\mathbf z_j$ is retained for step 5.
+There are eight squared magnitudes and two real entries for each of 28
+channel pairs, giving 64 real numbers. A common gauge phase cancels from
+each product. This operation supplies the gate inputs; the complex vector
+$\mathbf z_j$ is retained for step 5.
 
-4. **Compute the gate.** Map the invariant products to eight real coefficients
-   that control the contribution of the mixed channels:
+**4. Compute the gate.** Map the invariant products to eight real coefficients
+that control the contribution of the mixed channels:
 
-   ```math
-   \mathbf g_j=2\sigma\!\left[B_2\mathrm{SiLU}
-          (B_1\mathcal G(\mathbf z_j)+\beta_1)+\boldsymbol{\beta}_2\right].
-   \qquad\text{(6)}
-   ```
+```math
+\mathbf g_j=2\sigma\!\left[B_2\mathrm{SiLU}
+       (B_1\mathcal G(\mathbf z_j)+\beta_1)+\boldsymbol{\beta}_2\right].
+\qquad\text{(6)}
+```
 
-   Here $B_1$ and $B_2$ are real matrices of sizes $16\times64$ and
-   $8\times16$; $\beta_1$ and $\boldsymbol{\beta}_2$ are real bias vectors with 16 and
-   8 entries. The activation functions act on each component of the entry vector; they are defined as
+Here $B_1$ and $B_2$ are real matrices of sizes $16\times64$ and
+$8\times16$; $\beta_1$ and $\boldsymbol{\beta}_2$ are real bias vectors with 16 and
+8 entries. The activation functions act on each component of the entry vector; they are defined as
 
-   ```math
-   \sigma(x)=\frac1{1+e^{-x}},\qquad
-   \mathrm{SiLU}(x)=x\sigma(x).
-   \qquad\text{(7)}
-   ```
+```math
+\sigma(x)=\frac1{1+e^{-x}},\qquad
+\mathrm{SiLU}(x)=x\sigma(x).
+\qquad\text{(7)}
+```
 
-5. **Multiply by the gate.** Form the feature increment by multiplying each
-   mixed channel by its gate coefficient and the fixed factor $1/3$:
+**5. Multiply by the gate.** Form the feature increment by multiplying each
+mixed channel by its gate coefficient and the fixed factor $1/3$:
 
-   ```math
-   \delta\mathbf h_j=\frac13\,\mathbf g_j\odot\mathbf z_j.
-   \qquad\text{(8)}
-   ```
+```math
+\delta\mathbf h_j=\frac13\,\mathbf g_j\odot\mathbf z_j.
+\qquad\text{(8)}
+```
 
-   The symbol $\odot$ denotes multiplication channel by channel. The
-   increment has eight complex components and transforms with the gauge
-   phase at site $j$.
+The symbol $\odot$ denotes multiplication channel by channel. The
+increment has eight complex components and transforms with the gauge
+phase at site $j$.
 
-6. **Add the increment.** Add this change to the block's original input:
+**6. Add the increment.** Add this change to the block's original input:
 
-   ```math
-   \mathbf h_j^{\rm out}=\mathbf h_j^{\rm in}+\delta\mathbf h_j.
-   \qquad\text{(9)}
-   ```
+```math
+\mathbf h_j^{\rm out}=\mathbf h_j^{\rm in}+\delta\mathbf h_j.
+\qquad\text{(9)}
+```
 
-   This addition is the *residual connection*. It lets the block learn a
-   change to its input features. The resulting matrix has the same dimensions
-   as the input and is passed to the next block.
+This addition is the *residual connection*. It lets the block learn a
+change to its input features. The resulting matrix has the same dimensions
+as the input and is passed to the next block.
 
 All site updates use the block's input matrix; a newly computed output at one
 site is not used to update another site within the same block.
