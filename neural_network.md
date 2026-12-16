@@ -1,6 +1,6 @@
 <!-- Generated from neural_network.md by auxiliary/build_github_markdown.py. Edit the original and regenerate this edition. -->
 
-# Neural-network bias for TST sphaleron sampling
+# Neural-network bias for TST rate sampling
 
 We use a neural network (NN) to improve thermal sampling near the dividing
 surface between Chern–Simons (CS) vacuum basins in the classical
