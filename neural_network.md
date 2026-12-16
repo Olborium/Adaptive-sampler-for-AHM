@@ -105,9 +105,9 @@ labels the output channel.
 **3. Invariant products.** Construct a real vector from the mixed features:
 
 ```math
-\mathcal G(\mathbf z)=
-\left(\{|z_c|^2\}_{c=1}^{8},
-\{\Re(z_c^*z_d),\Im(z_c^*z_d)\}_{c<d}\right).
+\mathcal{G}(\mathbf{z})=
+\left((|z_c|^2)_{c=1}^{8},\,
+(\Re(z_c^{*}z_d),\Im(z_c^{*}z_d))_{c < d}\right).
 \qquad\text{(5)}
 ```
 
