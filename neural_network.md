@@ -17,13 +17,13 @@ displacement target and bias specified below are our implementation choices.
 
 ## 1. Conditional crossing probability
 
-We use the fields and conventions of Section 1 of [physics.md](./physics_github.md).
+We use the fields and conventions of Section 1 of [physics.md](./physics.md).
 A configuration is $X=\{\phi_j,A_j\}$ on a periodic lattice with spacing
 $a=L/N_x$ and links $U_j=e^{iaA_j}$. The supplied weights were trained at
 $T=0.1$, $L=50$,
 $N_x=1024$, $g^2=1$ and displacement guide $\epsilon_0=0.02$. The temperature is adjustable; other parameters are fixed.
 
-At fixed $X$, draw a constrained thermal velocity $v$ as in Section 3 of [physics.md](./physics_github.md) and construct $X_+=X+\epsilon v$. The quantity to be predicted is
+At fixed $X$, draw a constrained thermal velocity $v$ as in Section 3 of [physics.md](./physics.md) and construct $X_+=X+\epsilon v$. The quantity to be predicted is
 
 ```math
 s_{\epsilon}(X)=\Pr_{v\mid X}\!\left[
@@ -33,7 +33,7 @@ N_{\rm CS}^{\rm vac.}(X+\epsilon v)\ne N_{\rm CS}^{\rm vac.}(X)
 ```
 
 Here $\Pr$ denotes probability over velocity draws at the specified $X$.
-The vacuum numbers are assigned by the GD prescription in Section 2 of [physics.md](./physics_github.md). Equation (1) measures proximity to the dividing surface.
+The vacuum numbers are assigned by the GD prescription in Section 2 of [physics.md](./physics.md). Equation (1) measures proximity to the dividing surface.
 The NN approximates this probability by $\widehat s_\theta(X)$, where $\theta$
 denotes its learned parameters.
 
@@ -239,7 +239,7 @@ changes the thermal ensemble and velocities without changing
 the learned weights. The NN score need not equal the true crossing probability: reweighting removes the bias actually used in sampling. Reliable averages still require adequate exploration of the biased ensemble. Training and validation are described in
 [neural_network_training.md](./neural_network_training.md); the sampling
 procedure, reweighting and rate measurement are described in Sections 5–6
-of [physics.md](./physics_github.md).
+of [physics.md](./physics.md).
 
 ## Appendix A. Parameter count and implementation
 
@@ -255,7 +255,7 @@ of [physics.md](./physics_github.md).
 
 The mixing and gate rows detail one block; they are already included in the
 nine-block total. All 16,169 coefficients are fixed during inference.
-In [network.cpp](../Rate%20measurement/network.cpp), `gram` constructs the
+In [network.cpp](./network.cpp), `gram` constructs the
 64 invariant products in Eq. (5). `CrossingNetwork::logit` constructs the
 initial features, applies the nine blocks, forms $u$ from the spatial means,
 maxima and holonomy, and evaluates $\ell$ in Eq. (11). Applying
