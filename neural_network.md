@@ -7,22 +7,13 @@ surface between Chern–Simons (CS) vacuum basins in the classical
 $(1+1)$-dimensional Abelian Higgs model. The NN assigns a score to a static
 field configuration. This score enters the acceptance Hamiltonian of the
 Hamiltonian Monte Carlo (HMC) sampler. Physical crossings are measured by
-gradient descent (GD) and reweighted as described in [physics.md](./physics_github.md).
+gradient descent (GD) and reweighted as described in [physics.md](./physics.md).
 
 Gauge-equivariant lattice networks and sampling methods are discussed in
 [[1](https://arxiv.org/abs/2012.12901), [2](https://arxiv.org/abs/2207.08945)],
 and translation-equivariant lattice networks in
 [[3](https://arxiv.org/abs/2103.14686)]. The feature representation, layer sizes,
 displacement target and bias specified below are our implementation choices.
-
-This document describes the frozen large-box model supplied with the
-[rate-measurement package](../Rate%20measurement/README.md). Its implementation
-is [network.cpp](../Rate%20measurement/network.cpp), with declarations in
-[network.h](../Rate%20measurement/network.h) and coefficients in
-[weights/model.txt](../Rate%20measurement/weights/model.txt). The physical
-notation follows [physics.md](./physics_github.md); numerical settings here refer
-to the current large-box package. Detailed training and model selection are
-described separately in [neural_network_training.md](./neural_network_training.md).
 
 ## 1. Conditional crossing probability
 
