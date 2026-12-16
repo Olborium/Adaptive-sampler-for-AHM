@@ -12,9 +12,7 @@ is inefficient, and a neural network (NN) is used to improve it by learning a
 bias that favours configurations close to the surface. The equilibrium-flux
 approach is motivated by [[1](https://arxiv.org/abs/2210.05507)]; multicanonical
 sampling of sphaleron barriers is discussed in [[2](https://arxiv.org/abs/hep-ph/9805264)].
-
-The [measurement instructions](./TST%20rate/README.md) specify how to run the
-code. The [NN description](./neural_network_github.md) explains the sampling bias.
+The [NN description](./neural_network.md) contains the NN description.
 
 ## 1. Lattice Hamiltonian
 
