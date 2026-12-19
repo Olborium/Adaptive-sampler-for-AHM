@@ -260,7 +260,7 @@ the denominator in Eq. (12) cancels the remaining normalization. Since
 $H^{\prime}-H=-TW(X)$ depends only on coordinates, the conditional thermal
 momentum and velocity distributions at fixed $X$ are the same in both ensembles.
 
-The [rate-measurement package](../Rate%20measurement/README.md) uses weights
+The rate-measurement package uses weights
 $w(X)=\eta e^{-W(X)}=\eta/b(X)$. The constant factor $\eta$ cancels between
 the numerator and denominator of the normalized average, giving the same
 estimator as the inverse-bias weights in Eq. (12).
