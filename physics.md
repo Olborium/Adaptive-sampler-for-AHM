@@ -150,7 +150,7 @@ where the average is over thermal configurations $X$ and conditional thermal
 velocities $v\mid X$. The coordinate distribution is obtained by integrating
 over momenta subject to Gauss's constraint.
 
-To estimate the limit in Eq. (8), the code evaluates the finite-$\epsilon$
+To estimate the limit in Eq. (8), the code evaluates the finite $\epsilon$
 expression at three displacement guides. At $T=0.1$ these are $0.06$, $0.04$
 and $0.02$. At every retained configuration, it draws 16 independent velocities
 and uses each at all three displacements. This reduces repeated GD work and
@@ -266,7 +266,7 @@ the numerator and denominator of the normalized average, giving the same
 estimator as the inverse-bias weights in Eq. (12).
 
 Let $Y_i(\epsilon)$ be the mean absolute CS vacuum-number change over the
-$M=16$ probes at configuration $i$. The finite-$\epsilon$ rate estimator is
+$M=16$ probes at configuration $i$. The finite $\epsilon$ rate estimator is
 
 ```math
 \begin{aligned}
@@ -285,7 +285,7 @@ denominators are pooled into the single ratio. As in Eq. (8), the rate is per
 unit length and counts both crossing directions. GD supplies the physical
 vacuum-number differences; the NN supplies only the sampling bias.
 
-The ratio tends to the finite-$\epsilon$ thermal rate as the sample grows,
+The ratio tends to the finite $\epsilon$ thermal rate as the sample grows,
 provided the chains sample $P_b$. At finite sample size it has statistical
 error and can have finite-sample bias. No training or validation data enter
 this estimator.
