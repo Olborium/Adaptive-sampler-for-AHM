@@ -51,7 +51,7 @@ v_{A,j}&=\frac{g^2 E_j}{a} \;.
 \qquad\text{(3)}
 ```
 
-The default parameters are $T=0.1$, $L=12.5$, $N_x=256$ and $g^2=1$, where $g$
+The default parameters are $T=0.1$, $L=50$, $N_x=1024$ and $g^2=1$, where $g$
 is the gauge coupling and temperature is measured in the same energy units as
 $H$. During the Hamiltonian Monte Carlo (HMC) evolution segment, the time step
 is $h=a/8$.
